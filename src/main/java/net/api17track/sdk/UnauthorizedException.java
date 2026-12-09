@@ -1,0 +1,8 @@
+package net.api17track.sdk;
+
+/** The "Unauthorized" error kind (HTTP 401 responses). */
+public final class UnauthorizedException extends ApiException {
+  public UnauthorizedException(int statusCode, String message, byte[] rawBody, String requestId) {
+    super(statusCode, message, rawBody, requestId, "Unauthorized");
+  }
+}
