@@ -1,0 +1,8 @@
+package net.api17track.sdk;
+
+/** The "NotFound" error kind (HTTP 404 responses). */
+public final class NotFoundException extends ApiException {
+  public NotFoundException(int statusCode, String message, byte[] rawBody, String requestId) {
+    super(statusCode, message, rawBody, requestId, "NotFound");
+  }
+}

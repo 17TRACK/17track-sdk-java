@@ -1,0 +1,8 @@
+package net.api17track.sdk;
+
+/** The "BadRequest" error kind (HTTP 400 responses). */
+public final class BadRequestException extends ApiException {
+  public BadRequestException(int statusCode, String message, byte[] rawBody, String requestId) {
+    super(statusCode, message, rawBody, requestId, "BadRequest");
+  }
+}

@@ -1,0 +1,8 @@
+package net.api17track.sdk;
+
+/** The "PermissionDenied" error kind (HTTP 403 responses). */
+public final class PermissionDeniedException extends ApiException {
+  public PermissionDeniedException(int statusCode, String message, byte[] rawBody, String requestId) {
+    super(statusCode, message, rawBody, requestId, "PermissionDenied");
+  }
+}
