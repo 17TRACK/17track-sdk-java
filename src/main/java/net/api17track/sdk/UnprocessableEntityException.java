@@ -1,0 +1,8 @@
+package net.api17track.sdk;
+
+/** The "UnprocessableEntity" error kind (HTTP 422 responses). */
+public final class UnprocessableEntityException extends ApiException {
+  public UnprocessableEntityException(int statusCode, String message, byte[] rawBody, String requestId) {
+    super(statusCode, message, rawBody, requestId, "UnprocessableEntity");
+  }
+}
