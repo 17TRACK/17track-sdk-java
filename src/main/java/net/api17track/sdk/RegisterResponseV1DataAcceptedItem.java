@@ -1,0 +1,77 @@
+package net.api17track.sdk;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public final class RegisterResponseV1DataAcceptedItem implements Json.JsonSerializable {
+  private Long origin;
+  private String number;
+  private Long carrier;
+
+  public Long origin() {
+    return origin;
+  }
+
+  public String number() {
+    return number;
+  }
+
+  public Long carrier() {
+    return carrier;
+  }
+
+  public static RegisterResponseV1DataAcceptedItem fromJson(Object json) {
+    if (json == null) {
+      return null;
+    }
+    @SuppressWarnings("unchecked")
+    Map<String, Object> map = (Map<String, Object>) json;
+    RegisterResponseV1DataAcceptedItem out = new RegisterResponseV1DataAcceptedItem();
+    out.origin = Json.asLong(map.get("origin"));
+    out.number = Json.asString(map.get("number"));
+    out.carrier = Json.asLong(map.get("carrier"));
+    return out;
+  }
+
+  @Override
+  public Map<String, Object> toJsonMap() {
+    Map<String, Object> map = new LinkedHashMap<>();
+    if (origin != null) {
+      map.put("origin", origin);
+    }
+    if (number != null) {
+      map.put("number", number);
+    }
+    if (carrier != null) {
+      map.put("carrier", carrier);
+    }
+    return map;
+  }
+
+  public static Builder builder() {
+    return new Builder();
+  }
+
+  public static final class Builder {
+    private final RegisterResponseV1DataAcceptedItem instance = new RegisterResponseV1DataAcceptedItem();
+
+    public Builder origin(Long origin) {
+      instance.origin = origin;
+      return this;
+    }
+
+    public Builder number(String number) {
+      instance.number = number;
+      return this;
+    }
+
+    public Builder carrier(Long carrier) {
+      instance.carrier = carrier;
+      return this;
+    }
+
+    public RegisterResponseV1DataAcceptedItem build() {
+      return instance;
+    }
+  }
+}
